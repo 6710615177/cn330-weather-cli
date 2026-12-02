@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cn330-weather"
+version = "0.1.0"
+description = "CLI ดูสภาพอากาศแบบอ่านง่ายเป็นภาษาไทย จาก OpenWeatherMap"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "requests>=2.31,<3",
+    "python-dotenv>=1.0,<2",
+]
+
+[project.scripts]
+weather = "weather_cli.cli:main"
+
+[tool.setuptools]
+packages = ["weather_cli", "weather_cli.commands"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
