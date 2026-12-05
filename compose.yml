@@ -1,0 +1,9 @@
+services:
+  weather:
+    build: .
+    image: cn330-weather:latest
+    # ค่า OPENWEATHER_API_KEY อ่านจากไฟล์ .env ในโฟลเดอร์นี้ หรือจาก environment ของเครื่อง
+    environment:
+      OPENWEATHER_API_KEY: ${OPENWEATHER_API_KEY:-}
+    # ใช้งาน: docker compose run --rm weather now Bangkok
+    command: ["help"]
