@@ -86,3 +86,11 @@ class OpenWeatherClient:
     def forecast(self, loc: Location) -> dict:
         """พยากรณ์ 5 วัน ทุก 3 ชั่วโมง (5 Day / 3 Hour Forecast API)"""
         return self._get("/data/2.5/forecast", lat=loc.lat, lon=loc.lon, units="metric", lang="th")
+
+    def air_pollution(self, loc: Location) -> dict:
+        """ตรวจสอบคุณภาพอากาศปัจจุบัน (Air Pollution API)"""
+        return self._get(
+            "/data/2.5/air_pollution",
+            lat=loc.lat,
+            lon=loc.lon,
+        )
