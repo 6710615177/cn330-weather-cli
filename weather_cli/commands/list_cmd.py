@@ -7,7 +7,7 @@
 from weather_cli.table import render_table
 
 NAME = "list"
-HELP = "แสดงประเภทข้อมูลที่ให้บริการ (current, forecast)"
+HELP = "แสดงประเภทข้อมูลทั้งหมดที่ให้บริการ"
 
 
 def add_arguments(parser) -> None:

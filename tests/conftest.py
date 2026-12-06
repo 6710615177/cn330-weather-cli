@@ -48,6 +48,32 @@ CURRENT = {
 THAI_NAMES = {"Bangkok": "กรุงเทพมหานคร", "Chiang Mai": "เชียงใหม่"}
 
 
+AIR_POLLUTION = {
+    "Bangkok": {
+        "list": [
+            {
+                "main": {"aqi": 4},
+                "components": {
+                    "pm2_5": 58.2,
+                    "pm10": 82.4,
+                },
+            }
+        ],
+    },
+    "Chiang Mai": {
+        "list": [
+            {
+                "main": {"aqi": 2},
+                "components": {
+                    "pm2_5": 18.5,
+                    "pm10": 30.2,
+                },
+            }
+        ],
+    },
+}
+
+
 class FakeClient:
     def geocode(self, city):
         name = city.replace("-", " ")
@@ -60,6 +86,9 @@ class FakeClient:
 
     def forecast(self, loc):
         return FORECAST
+    
+    def air_pollution(self, loc):
+        return AIR_POLLUTION[loc.name]
 
 
 @pytest.fixture

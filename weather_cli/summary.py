@@ -68,3 +68,36 @@ def to_unit(celsius: float, units: str) -> str:
 
 def thai_date(d: date) -> str:
     return f"{THAI_DAYS[d.weekday()]} {d.day} {THAI_MONTHS[d.month - 1]}"
+
+def air_quality_level(aqi: int) -> str:
+    """แปลงระดับ AQI ของ OpenWeather เป็นภาษาไทย"""
+    levels = {
+        1: "ดี",
+        2: "พอใช้",
+        3: "ปานกลาง",
+        4: "ไม่ดี",
+        5: "แย่มาก",
+    }
+    return levels.get(aqi, "ไม่ทราบระดับ")
+
+def air_quality_emoji(aqi: int) -> str:
+    """แสดงสัญลักษณ์ตามระดับคุณภาพอากาศ"""
+    emojis = {
+        1: "🟢",
+        2: "🟡",
+        3: "🟠",
+        4: "🔴",
+        5: "🟣",
+    }
+    return emojis.get(aqi, "❓")
+
+def air_quality_advice(aqi: int) -> str:
+    """คำแนะนำทั่วไปตามระดับคุณภาพอากาศ"""
+    advice = {
+        1: "สามารถทำกิจกรรมกลางแจ้งได้ตามปกติ",
+        2: "ติดตามคุณภาพอากาศเป็นระยะ",
+        3: "กลุ่มเสี่ยงควรลดกิจกรรมกลางแจ้งที่ใช้แรงมาก",
+        4: "ลดกิจกรรมกลางแจ้ง และพิจารณาสวมหน้ากาก N95",
+        5: "หลีกเลี่ยงกิจกรรมกลางแจ้งที่ไม่จำเป็น",
+    }
+    return advice.get(aqi, "ไม่สามารถประเมินคำแนะนำได้")

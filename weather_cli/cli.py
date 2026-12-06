@@ -4,6 +4,7 @@
     weather list                         แสดงประเภทข้อมูล: current, forecast
     weather now Bangkok Chiang-Mai       อากาศตอนนี้ + เปรียบเทียบหลายเมือง
     weather forecast Chiang-Mai --days 3 พยากรณ์รายวัน + แนะนำว่าควรพกร่มไหม
+    weather air Bangkok Chiang-Mai       เช็คค่าฝุ่น PM2.5/PM10 + เปรียบเทียบหลายเมือง
 
 คำสั่งย่อยแต่ละตัวอยู่ใน weather_cli/commands/
 """
@@ -32,7 +33,7 @@ def build_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.Argument
     parser = argparse.ArgumentParser(
         prog="weather",
         description="ดูสภาพอากาศแบบอ่านง่ายเป็นภาษาไทย (ข้อมูลจาก OpenWeatherMap)",
-        epilog="ตัวอย่าง: weather now Bangkok Chiang-Mai | weather forecast Phuket --days 3",
+        epilog="ตัวอย่าง: weather now Bangkok Chiang-Mai | weather forecast Phuket --days 3 | weather air Bangkok Chiang-Mai"
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", metavar="<คำสั่ง>")
